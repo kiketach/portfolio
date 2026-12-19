@@ -77,53 +77,75 @@ export default function Hero() {
           ◆ {h.eyebrow}
         </motion.p>
 
-        <h1 className="display text-[clamp(3rem,9vw,7.5rem)]">
-          <AnimatedLine text={h.line1} delay={0.1} />
-          <AnimatedLine text={h.line2} delay={0.3} italic />
-        </h1>
+        <div className="grid gap-10 md:grid-cols-[1.25fr_0.75fr] md:gap-16 items-start">
+          {/* Columna izquierda: Titular + Bio + CTAs */}
+          <div>
+            <h1 className="display text-[clamp(2.75rem,6.2vw,5.5rem)]">
+              <AnimatedLine text={h.line1} delay={0.1} />
+              <AnimatedLine text={h.line2} delay={0.3} italic />
+            </h1>
 
-        <div className="mt-10 grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
-          <motion.div {...fade(0.5)}>
-            <p className="max-w-[58ch] text-[15px] leading-relaxed text-ink-soft">
-              {h.bio1}
-            </p>
-            <p className="mt-4 max-w-[58ch] text-[15px] leading-relaxed text-ink-soft">
-              {h.bio2}
-            </p>
-            <p className="mt-6 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-ink-mute">
-              <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-moss" />
-              {h.availability}
-            </p>
+            {/* Foto en móvil (entre titular y bio) */}
+            <motion.div
+              {...fade(0.35)}
+              className="mt-6 md:hidden max-w-xs"
+            >
+              <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-ink/12 bg-paper-200/80 p-2.5 shadow-sm">
+                <div className="relative h-full w-full overflow-hidden rounded-xl bg-ink/5">
+                  <img
+                    src="/enrique.webp"
+                    alt="Enrique Abril — AI Engineer"
+                    className="h-full w-full object-cover object-top"
+                    loading="eager"
+                  />
+                  <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-ink/10" />
+                </div>
+              </div>
+            </motion.div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#proyectos"
-                className="rounded-full bg-ink px-6 py-3 text-[12px] font-medium uppercase tracking-[0.14em] text-paper transition-all hover:bg-moss active:scale-[0.97]"
-              >
-                {h.ctaProjects}
-              </a>
-              <a
-                href={t.links.cv[lang]}
-                download
-                className="rounded-full border border-ink/25 px-6 py-3 text-[12px] font-medium uppercase tracking-[0.14em] text-ink transition-all hover:border-moss hover:text-moss active:scale-[0.97]"
-              >
-                {h.ctaCv} ↓
-              </a>
-              <a
-                href="#contacto"
-                className="px-2 py-3 text-[12px] font-medium uppercase tracking-[0.14em] text-ink-soft underline decoration-moss/60 underline-offset-4 transition-colors hover:text-moss"
-              >
-                {h.ctaContact}
-              </a>
-            </div>
-          </motion.div>
+            <motion.div {...fade(0.5)} className="mt-8 md:mt-10">
+              <p className="max-w-[58ch] text-[15px] leading-relaxed text-ink-soft">
+                {h.bio1}
+              </p>
+              <p className="mt-4 max-w-[58ch] text-[15px] leading-relaxed text-ink-soft">
+                {h.bio2}
+              </p>
+              <p className="mt-6 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-ink-mute">
+                <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-moss" />
+                {h.availability}
+              </p>
 
-          <motion.div {...fade(0.6)} className="flex flex-col gap-3 md:items-end">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href="#proyectos"
+                  className="rounded-full bg-ink px-6 py-3 text-[12px] font-medium uppercase tracking-[0.14em] text-paper transition-all hover:bg-moss active:scale-[0.97]"
+                >
+                  {h.ctaProjects}
+                </a>
+                <a
+                  href={t.links.cv[lang]}
+                  download
+                  className="rounded-full border border-ink/25 px-6 py-3 text-[12px] font-medium uppercase tracking-[0.14em] text-ink transition-all hover:border-moss hover:text-moss active:scale-[0.97]"
+                >
+                  {h.ctaCv} ↓
+                </a>
+                <a
+                  href="#contacto"
+                  className="px-2 py-3 text-[12px] font-medium uppercase tracking-[0.14em] text-ink-soft underline decoration-moss/60 underline-offset-4 transition-colors hover:text-moss"
+                >
+                  {h.ctaContact}
+                </a>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Columna derecha: Foto en desktop + Badges + Enlaces */}
+          <motion.div {...fade(0.4)} className="flex flex-col gap-3 md:items-end">
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-xs overflow-hidden rounded-2xl border border-ink/12 bg-paper-200/80 p-2.5 shadow-sm backdrop-blur-sm"
+              transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="hidden md:block relative w-full max-w-xs overflow-hidden rounded-2xl border border-ink/12 bg-paper-200/80 p-2.5 shadow-sm backdrop-blur-sm mb-1"
             >
               <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-ink/5">
                 <img
@@ -141,7 +163,7 @@ export default function Hero() {
                 key={b.label}
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.65 + i * 0.1 }}
+                transition={{ duration: 0.5, delay: 0.45 + i * 0.08 }}
                 className="w-full max-w-xs rounded-lg border border-ink/12 bg-paper-200/80 px-4 py-3 backdrop-blur-sm md:text-right"
               >
                 <p className="text-[10px] uppercase tracking-[0.2em] text-ink-mute">
@@ -150,7 +172,7 @@ export default function Hero() {
                 <p className="mt-1 text-[13px] font-medium text-ink">{b.value}</p>
               </motion.div>
             ))}
-            <motion.div {...fade(0.9)} className="mt-1 flex gap-5">
+            <motion.div {...fade(0.8)} className="mt-1 flex gap-5">
               <a
                 href={t.links.linkedin}
                 target="_blank"
