@@ -228,10 +228,11 @@ export const content = {
       education: {
         title: "Formación",
         items: [
+          { name: "Associate Cloud Engineer", place: "Google Cloud Certified · 2026" },
+          { name: "AI-900 · DP-900", place: "Microsoft Azure Fundamentals" },
           { name: "Ing. Informática", place: "U. Nacional Experimental del Táchira" },
           { name: "Desarrollo Full Stack (Java)", place: "Generation Colombia · 2023" },
           { name: "Front-end / apps web", place: "BIT — Bogotá Institute of Technology · 2022–2023" },
-          { name: "AI-900 · DP-900", place: "Microsoft Azure Fundamentals" },
         ],
       },
     },
@@ -482,10 +483,11 @@ export const content = {
       education: {
         title: "Education",
         items: [
+          { name: "Associate Cloud Engineer", place: "Google Cloud Certified · 2026" },
+          { name: "AI-900 · DP-900", place: "Microsoft Azure Fundamentals" },
           { name: "Computer Engineering", place: "U. Nacional Experimental del Táchira" },
           { name: "Full Stack Development (Java)", place: "Generation Colombia · 2023" },
           { name: "Front-end / web apps", place: "BIT — Bogotá Institute of Technology · 2022–2023" },
-          { name: "AI-900 · DP-900", place: "Microsoft Azure Fundamentals" },
         ],
       },
     },

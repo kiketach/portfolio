@@ -119,6 +119,23 @@ export default function Hero() {
           </motion.div>
 
           <motion.div {...fade(0.6)} className="flex flex-col gap-3 md:items-end">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-full max-w-xs overflow-hidden rounded-2xl border border-ink/12 bg-paper-200/80 p-2.5 shadow-sm backdrop-blur-sm"
+            >
+              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-ink/5">
+                <img
+                  src="/enrique.webp"
+                  alt="Enrique Abril — AI Engineer"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
+                  loading="eager"
+                />
+                <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-ink/10" />
+              </div>
+            </motion.div>
+
             {h.badges.map((b, i) => (
               <motion.div
                 key={b.label}
