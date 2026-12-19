@@ -6,6 +6,7 @@
 const links = {
   email: "kiketachira@gmail.com",
   phone: "+57 300 105 7454",
+  whatsapp: "https://wa.me/573001057454",
   linkedin: "https://www.linkedin.com/in/enrique-abril-contreras",
   github: "https://github.com/kiketach",
   cv: {

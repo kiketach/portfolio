@@ -40,7 +40,16 @@ export default function Contact() {
                   {t.links.email}
                 </a>
               </Row>
-              <Row label={s.phoneLabel}>{t.links.phone}</Row>
+              <Row label={s.phoneLabel}>
+                <a
+                  href={t.links.whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-moss hover:underline"
+                >
+                  {t.links.phone}
+                </a>
+              </Row>
               <Row label={s.locationLabel}>{s.location}</Row>
               <Row label={s.availabilityLabel}>{s.availability}</Row>
               <Row label="LINKEDIN">

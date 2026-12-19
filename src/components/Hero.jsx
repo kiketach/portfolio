@@ -129,12 +129,6 @@ export default function Hero() {
                 >
                   {h.ctaCv} ↓
                 </a>
-                <a
-                  href="#contacto"
-                  className="px-2 py-3 text-[12px] font-medium uppercase tracking-[0.14em] text-ink-soft underline decoration-moss/60 underline-offset-4 transition-colors hover:text-moss"
-                >
-                  {h.ctaContact}
-                </a>
               </div>
             </motion.div>
           </div>
@@ -172,24 +166,6 @@ export default function Hero() {
                 <p className="mt-1 text-[13px] font-medium text-ink">{b.value}</p>
               </motion.div>
             ))}
-            <motion.div {...fade(0.8)} className="mt-1 flex gap-5">
-              <a
-                href={t.links.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="text-[12px] font-medium uppercase tracking-[0.16em] text-moss hover:underline"
-              >
-                LinkedIn →
-              </a>
-              <a
-                href={t.links.github}
-                target="_blank"
-                rel="noreferrer"
-                className="text-[12px] font-medium uppercase tracking-[0.16em] text-moss hover:underline"
-              >
-                GitHub →
-              </a>
-            </motion.div>
           </motion.div>
         </div>
       </div>

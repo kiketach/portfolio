@@ -64,8 +64,10 @@ export default function Nav() {
             ))}
           </div>
           <a
-            href="#contacto"
-            className="hidden rounded-full bg-ink px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-paper transition-colors hover:bg-moss sm:block"
+            href={t.links.whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full bg-ink px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-paper transition-colors hover:bg-moss"
           >
             {t.nav.contact}
           </a>
